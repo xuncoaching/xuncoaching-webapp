@@ -1,3 +1,4 @@
+import { FadeInItem } from "@/components/site/fade-in";
 import { SectionHeading } from "@/components/site/section-heading";
 
 interface Chapter {
@@ -49,8 +50,8 @@ export function Story() {
       />
 
       <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-x-4 gap-y-10 min-[641px]:max-[920px]:grid-cols-3">
-        {CHAPTERS.map((chapter) => (
-          <li key={chapter.title} className="min-w-0">
+        {CHAPTERS.map((chapter, index) => (
+          <FadeInItem key={chapter.title} index={index} className="min-w-0">
             {/* ช่องรูป: รอรูปจริงจากโค้ช */}
             <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[18px] bg-border px-4 text-center text-foreground max-[640px]:aspect-[3/2]">
               {chapter.photoLabel}
@@ -66,7 +67,7 @@ export function Story() {
               {chapter.title}
             </h3>
             <p className="text-foreground-soft">{chapter.text}</p>
-          </li>
+          </FadeInItem>
         ))}
       </ol>
 

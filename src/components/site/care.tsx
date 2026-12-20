@@ -6,6 +6,7 @@ import {
   ProgressMock,
   SetsMock,
 } from "@/components/site/care-mocks";
+import { FadeInItem } from "@/components/site/fade-in";
 import { PhraseText } from "@/components/site/phrase-text";
 import { SectionHeading } from "@/components/site/section-heading";
 
@@ -57,9 +58,10 @@ export function Care() {
       />
 
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,500px),1fr))] gap-2.5">
-        {CARE_ITEMS.map(({ title, lead, sub, Mock }) => (
-          <li
+        {CARE_ITEMS.map(({ title, lead, sub, Mock }, index) => (
+          <FadeInItem
             key={title}
+            index={index}
             className="flex flex-wrap items-stretch gap-x-3 gap-y-2 rounded-[18px] bg-card p-3"
           >
             <div
@@ -79,7 +81,7 @@ export function Care() {
                 <PhraseText phrases={sub} />
               </p>
             </div>
-          </li>
+          </FadeInItem>
         ))}
       </ul>
     </section>

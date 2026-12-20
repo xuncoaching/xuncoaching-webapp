@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
 import { CtaLink } from "@/components/site/cta-link";
+import { FadeInItem } from "@/components/site/fade-in";
 import { PhraseText } from "@/components/site/phrase-text";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -63,10 +64,10 @@ const MODES: Record<Mode, ModeData> = {
 
 const MODE_ORDER: readonly Mode[] = ["onsite", "online"];
 
-function PackageRow({ item }: { item: PackageItem }) {
+function PackageRow({ item, index }: { item: PackageItem; index: number }) {
   const sub = item.best ? "text-primary-foreground" : "text-muted-foreground";
   return (
-    <li>
+    <FadeInItem index={index}>
       <a
         href="#contact"
         className={cn(
@@ -112,7 +113,7 @@ function PackageRow({ item }: { item: PackageItem }) {
           <ArrowRight className="size-3.5" strokeWidth={2.25} />
         </span>
       </a>
-    </li>
+    </FadeInItem>
   );
 }
 
@@ -157,8 +158,8 @@ export function Packages() {
         {MODE_ORDER.map((key) => (
           <TabsContent key={key} value={key} className="text-[17px]">
             <ul className="grid gap-2.5">
-              {MODES[key].packages.map((item) => (
-                <PackageRow key={item.name} item={item} />
+              {MODES[key].packages.map((item, index) => (
+                <PackageRow key={item.name} item={item} index={index} />
               ))}
             </ul>
             <div className="mt-2.5 rounded-[18px] bg-card px-[30px] py-5">

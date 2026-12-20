@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
+import { FadeInItem } from "@/components/site/fade-in";
 import { PhraseText } from "@/components/site/phrase-text";
 import { SectionHeading } from "@/components/site/section-heading";
 
@@ -50,8 +51,9 @@ export function PainPoints() {
 
       <ul className="flex flex-col gap-2.5">
         {PAIN_POINTS.map((item, index) => (
-          <li
+          <FadeInItem
             key={index}
+            index={index}
             className="grid grid-cols-[minmax(0,1fr)_38px_minmax(0,1fr)] items-center gap-6 rounded-[18px] bg-card px-[30px] py-5 max-[640px]:flex max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:gap-0 max-[640px]:px-5 max-[640px]:py-[18px]"
           >
             <p className="font-heading text-[25px] leading-[1.4] font-bold text-foreground max-[640px]:text-[27px] max-[640px]:leading-[1.35] max-[370px]:text-[24px]">
@@ -71,7 +73,7 @@ export function PainPoints() {
               </span>
               <PhraseText phrases={item.gain} />
             </p>
-          </li>
+          </FadeInItem>
         ))}
       </ul>
     </section>
