@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  authors: [{ name: "kxittamet.r", url: "https://www.instagram.com/kxittamet.r/" }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

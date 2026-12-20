@@ -64,6 +64,21 @@ export function Footer() {
         <p className="mt-2 text-[14px] leading-[1.7] text-muted-on-light">
           ส่วนที่ประหยัดคิดเทียบกับซื้อทีละเดือน มีโรคประจำตัวหรือเคยบาดเจ็บ ควรปรึกษาแพทย์ก่อนเริ่ม
         </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border-on-light pt-5 text-[14px] leading-[1.7] text-muted-on-light max-[640px]:flex-col max-[640px]:items-start">
+          <p>© 2026 XunCoaching</p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://www.instagram.com/kxittamet.r/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm font-semibold text-secondary-foreground underline-offset-4 hover:underline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-secondary-foreground"
+            >
+              kxittamet.r
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
