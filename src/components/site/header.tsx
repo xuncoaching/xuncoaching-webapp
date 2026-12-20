@@ -4,6 +4,7 @@ import * as React from "react";
 import { Menu, X } from "lucide-react";
 
 import { CtaLink } from "@/components/site/cta-link";
+import { ScrollProgress } from "@/components/site/scroll-progress";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -53,7 +54,7 @@ export function Header() {
       className="sticky top-0 z-40 pt-[18px] max-[860px]:h-[78px] max-[860px]:pt-3"
     >
       <div className="container-page">
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 rounded-[34px] bg-secondary py-2 pr-2 pl-[26px] text-secondary-foreground shadow-[0_6px_20px_rgba(0,0,0,0.35)] max-[860px]:rounded-[32px] max-[860px]:py-[7px] max-[860px]:pl-[22px] max-[640px]:gap-x-2 max-[640px]:pl-[18px] max-[370px]:gap-x-1.5 max-[370px]:pl-[14px]">
+        <div className="relative flex flex-wrap overflow-hidden items-center justify-between gap-x-5 gap-y-1 rounded-[34px] bg-secondary py-2 pr-2 pl-[26px] text-secondary-foreground shadow-[0_6px_20px_rgba(0,0,0,0.35)] max-[860px]:rounded-[32px] max-[860px]:py-[7px] max-[860px]:pl-[22px] max-[640px]:gap-x-2 max-[640px]:pl-[18px] max-[370px]:gap-x-1.5 max-[370px]:pl-[14px]">
           <a
             href="#top"
             aria-label="XunCoaching หน้าแรก"
@@ -113,6 +114,16 @@ export function Header() {
               )}
             </button>
           </div>
+
+          {/* เส้นบอกระยะการเลื่อน เต็มขอบล่างของแถบ มุมโค้งของแถบตัดปลายเส้นให้โค้งตาม ซ่อนตอนเมนูมือถือกาง */}
+          {!open && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[3px] bg-border-on-light"
+            >
+              <ScrollProgress className="h-full rounded-none" />
+            </div>
+          )}
         </div>
       </div>
     </header>
