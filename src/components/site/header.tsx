@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { label: "ระบบดูแล", href: "#care" },
   { label: "แพ็กเกจ", href: "#courses" },
-  { label: "โปรโมชั่น", href: "#promo" },
   { label: "ประวัติ", href: "#about" },
   { label: "ติดต่อ", href: "#contact" },
 ] as const;

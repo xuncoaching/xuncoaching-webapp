@@ -327,30 +327,6 @@ export function Packages() {
           </TabsContent>
         ))}
       </Tabs>
-
-      <div
-        id="promo"
-        className="mt-2.5 flex scroll-mt-24 flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] bg-secondary py-6 pr-6 pl-[30px] text-secondary-foreground max-[640px]:px-5 max-[640px]:py-[22px]"
-      >
-        <div className="min-w-0 flex-[1_1_420px] max-[640px]:basis-full">
-          <h3 className="font-heading text-[32px] leading-[1.4] font-bold text-primary max-[640px]:text-[28px]">
-            โปรเปิดตัว ลด [00]%
-          </h3>
-          <p>
-            <PhraseText
-              phrases={["ใช้ได้กับ [ชื่อแพ็กเกจ] ถึง [วันหมดเขต]", "รับ [จำนวน] คน"]}
-            />
-          </p>
-        </div>
-        <CtaLink
-          href="#contact"
-          variant="black"
-          surface="light"
-          className="max-[640px]:w-full"
-        >
-          รับโปรนี้
-        </CtaLink>
-      </div>
     </section>
   );
 }

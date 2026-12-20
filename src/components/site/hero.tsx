@@ -8,20 +8,22 @@ export function Hero() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-x-6 gap-y-8 max-[640px]:gap-9">
         <div>
           <h1 className="font-heading text-[clamp(46px,6.8vw,88px)] leading-[1.18] font-bold text-foreground max-[640px]:text-[clamp(38px,14vw,72px)]">
-            <span className="block whitespace-nowrap">เล่นเองมานาน</span>
-            <span className="block whitespace-nowrap">ทำไมยัง</span>
             <span className="block whitespace-nowrap">ไม่เห็นผล</span>
+            <span className="block whitespace-nowrap">ลองผิดลองถูก</span>
+            <span className="block whitespace-nowrap">หลงทาง</span>
           </h1>
 
           <p className="mt-[22px] mb-8 max-w-[24em] text-[20px] leading-[1.7] text-foreground-soft max-[640px]:mt-4 max-[640px]:mb-[26px] max-[640px]:text-[18px]">
             <span className="inline-block whitespace-nowrap">1:1 Coaching</span>{" "}
             <span className="inline-block whitespace-nowrap">
-              สำหรับคนที่เล่นเองแล้วไม่เห็นผล
+              ไม่ใช่แค่บอกวิธี
             </span>{" "}
             <span className="inline-block whitespace-nowrap">
-              ค่อยๆ แก้ไปทีละจุดแบบไม่กดดัน
+              แต่สอนให้ทำเองเป็น
             </span>{" "}
-            <span className="inline-block whitespace-nowrap">จนคุณทำเองได้</span>
+            <span className="inline-block whitespace-nowrap">
+              และติดตามผลตลอด
+            </span>
           </p>
 
           <div className="flex flex-wrap items-center gap-3 max-[640px]:flex-col max-[640px]:items-stretch">
