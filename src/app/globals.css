@@ -34,6 +34,8 @@
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted-mock: var(--muted-mock);
+  --color-deal: var(--deal);
+  --color-deal-soft: var(--deal-soft);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -68,6 +70,9 @@
   --muted: #1C1C1C;
   --muted-foreground: #CFCFCF;
   --muted-mock: #B5B5B5;
+  /* เขียวราคาพิเศษ ใช้กับแถวทดลองครั้งแรกเท่านั้น */
+  --deal: #34D27B;
+  --deal-soft: #0F2E1C;
   --accent: #2A2A2A;
   --accent-foreground: #FFFFFF;
   --destructive: oklch(0.704 0.191 22.216);
