@@ -45,6 +45,9 @@ const FACTS = [
   { label: "ประสบการณ์", value: "[ที่ฝึกงานหรือช่วยสอน]" },
 ] as const;
 
+// แสดงเฉพาะข้อที่มีข้อมูลจริงแล้ว (ข้อที่ยังเป็น [ ] จะถูกซ่อน) ถ้าไม่มีสักข้อ แถบนี้หายไปทั้งแถบ
+const VISIBLE_FACTS = FACTS.filter((fact) => !fact.value.startsWith("["));
+
 const NOWRAP = "inline-block whitespace-nowrap";
 
 export function Story() {
@@ -117,7 +120,11 @@ export function Story() {
         </ol>
       </div>
 
-      <figure className="mt-[72px] mb-10 max-w-[950px] max-[640px]:mt-14 max-[640px]:mb-8">
+      <figure
+        className={`mt-[72px] max-w-[950px] max-[640px]:mt-14 ${
+          VISIBLE_FACTS.length > 0 ? "mb-10 max-[640px]:mb-8" : ""
+        }`}
+      >
         <blockquote className="font-heading text-[clamp(30px,3.7vw,46px)] leading-[1.45] font-bold max-[640px]:text-[clamp(22px,6.9vw,32px)]">
           “ผมลองผิดลองถูกมา <span className={NOWRAP}>6-7 ปี</span>{" "}
           <span className="inline-block">
@@ -129,8 +136,9 @@ export function Story() {
         </figcaption>
       </figure>
 
+      {VISIBLE_FACTS.length > 0 ? (
       <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-8 gap-y-4 border-t border-border-card pt-[22px]">
-        {FACTS.map((fact) => (
+        {VISIBLE_FACTS.map((fact) => (
           <div key={fact.label} className="max-[640px]:flex max-[640px]:gap-4">
             <dt className="font-semibold max-[640px]:flex-[0_0_100px]">
               {fact.label}
@@ -139,6 +147,7 @@ export function Story() {
           </div>
         ))}
       </dl>
+      ) : null}
     </section>
   );
 }

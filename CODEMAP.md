@@ -38,7 +38,7 @@ page.tsx
 | ปัญหา 5 ข้อ | `src/components/site/pain-points.tsx` | ก้อน `PAIN_POINTS` |
 | ระบบดูแล 4 เรื่อง | `src/components/site/care.tsx` | ก้อน `CARE_ITEMS` |
 | ภาพหน้าจอจำลองในระบบดูแล | `src/components/site/care-mocks.tsx` | `SetsMock` `LogMock` `ChatMock` `ProgressMock` |
-| เรื่องเล่าโค้ช / ใบรับรอง | `src/components/site/story.tsx` | ก้อน `CHAPTERS` และ `FACTS` |
+| เรื่องเล่าโค้ช / ใบรับรอง | `src/components/site/story.tsx` | ก้อน `CHAPTERS` และ `FACTS` (ข้อที่ค่ายังเป็น `[ ]` จะถูกซ่อน) |
 | รูปก่อน / หลังในเรื่องเล่า | `public/images/story-day1.jpg`, `story-now.jpg` | ก้อน `PHOTOS` ใน `story.tsx` (`position` = จุดที่ให้รูปโฟกัส) |
 | ลิงก์ LINE OA | `src/lib/site.ts` | `LINE_URL`, `LINE_ID` (ใช้ทั้งปุ่มทัก LINE บนเมนูและปุ่มเพิ่มเพื่อนท้ายเว็บ) |
 | เบอร์ / พื้นที่ / เวลา | `src/components/site/footer.tsx` | ก้อน `CONTACT_ITEMS` |
