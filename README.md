@@ -23,8 +23,8 @@
 ![Motion](https://img.shields.io/badge/Motion-FFF312?style=for-the-badge&logo=framer&logoColor=black)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 
-- **Next.js 16** + **React 19** + **TypeScript**
-- **Tailwind CSS 4** + **shadcn/ui**
+- **Next.js** + **React** + **TypeScript**
+- **Tailwind CSS** + **shadcn/ui**
 - **Motion** สำหรับแอนิเมชัน
 - **Cloudflare Workers** ผ่าน OpenNext
 
