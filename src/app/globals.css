@@ -11,6 +11,7 @@
   --color-muted-on-light: var(--muted-on-light);
   --color-border-on-light: var(--border-on-light);
   --color-border-strong: var(--border-strong);
+  --color-border-card: var(--border-card);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -87,6 +88,7 @@
   --muted-on-light: #555555;
   --border-on-light: #DDDDDD;
   --border-strong: #8A8A8A;
+  --border-card: #3A3A3A;
 }
 
 @utility container-page {
