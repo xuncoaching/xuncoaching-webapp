@@ -1,0 +1,13 @@
+/**
+ * ที่อยู่เว็บหลัก ใช้ทำลิงก์เต็มใน metadata, sitemap และ robots
+ * ตั้ง NEXT_PUBLIC_SITE_URL ตอนมีโดเมนจริง (ใบงาน 10) ไม่ต้องมี / ท้าย
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://web.xuncoaching.workers.dev";
+
+export const SITE_NAME = "XunCoaching";
+
+export const SITE_TITLE = "XunCoaching เทรนส่วนตัว 1:1 กับโค้ชซัน";
+
+export const SITE_DESCRIPTION =
+  "เล่นเองมานานแต่ไม่เห็นผล? เทรนส่วนตัว 1:1 กับโค้ชซัน ครั้งละ 90 นาที ทั้งที่ยิมและออนไลน์ ค่อยๆ แก้ไปทีละจุดแบบไม่กดดัน จนคุณทำเองได้";
