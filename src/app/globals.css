@@ -5,6 +5,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
   --font-sans: var(--font-ibm-plex-thai);
   --font-heading: var(--font-kanit);
   --color-muted-on-light: var(--muted-on-light);
@@ -52,6 +53,7 @@
   color-scheme: dark;
   --background: #0D0D0D;
   --foreground: #FFFFFF;
+  --foreground-soft: #E2E2E2;
   --card: #1C1C1C;
   --card-foreground: #FFFFFF;
   --popover: #1C1C1C;
