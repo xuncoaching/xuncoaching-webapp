@@ -23,6 +23,8 @@
 6. หลังจากนี้ทุก `git push` ขึ้น main = เว็บอัปเดตเอง
 
 ## หมายเหตุ
+- build ครั้งแรกล้มที่ขั้น Installing: `npm ci` ฟ้องว่า lockfile ไม่ตรง (`Missing: diff@9.0.0`) เพราะ OpenNext ขอ `diff` ^9 แบบไม่บังคับ แต่ shadcn ใช้ `diff` 8 · แก้โดยเพิ่ม `diff` ^9 ใน devDependencies (ทดสอบ `npm ci` ผ่าน)
+- ค่าที่ Cloudflare ใส่ให้เองคือ `npm run build` / `npx wrangler deploy` ต้องแก้เป็นคำสั่งของ OpenNext ตามขั้นตอนข้างบน
 - บน Windows อย่าใช้ `npm run preview` / `npm run deploy` (OpenNext ยังรองรับ Windows ไม่เต็มที่) ให้ Cloudflare build จาก GitHub แทน ส่วน `npm run dev` ใช้ได้ปกติ
 - แผนฟรี: Worker ไม่เกิน 3 MiB (ตอนนี้ ~1.06 MiB หลังบีบอัด), 100,000 request ต่อวัน
 - log อาจขึ้น `StaticAssetsIncrementalCache: Failed to set to read-only cache` เป็นเรื่องปกติของแบบ static ไม่มีผลกับหน้าเว็บ
