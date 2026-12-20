@@ -5,13 +5,13 @@ import "./globals.css";
 const kanit = Kanit({
   weight: "700",
   subsets: ["thai", "latin"],
-  variable: "--font-heading",
+  variable: "--font-kanit",
 });
 
 const ibmPlexSansThai = IBM_Plex_Sans_Thai({
   weight: ["400", "600"],
   subsets: ["thai", "latin"],
-  variable: "--font-sans",
+  variable: "--font-ibm-plex-thai",
 });
 
 export const metadata: Metadata = {

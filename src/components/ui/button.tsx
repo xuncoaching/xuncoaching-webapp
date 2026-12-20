@@ -30,6 +30,7 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-full in-data-[slot=button-group]:rounded-full",
         "icon-lg": "size-9",
+        cta: "min-h-[52px] gap-4 rounded-full py-[7px] pl-6 pr-[7px] text-[17px] leading-none font-semibold",
       },
     },
     defaultVariants: {
