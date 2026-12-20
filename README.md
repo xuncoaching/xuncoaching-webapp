@@ -5,15 +5,6 @@
 - 🌐 เว็บไซต์: [web.xuncoaching.workers.dev](https://web.xuncoaching.workers.dev)
 - 📱 แอปสมาชิก (LINE MINI App): อยู่ในแผน
 
-## Features
-
-- **หน้าเดียวจบ** ปัญหาที่เจอ → ระบบดูแล → แพ็กเกจ → เรื่องเล่าโค้ช → ทัก LINE
-- **แพ็กเกจ Onsite / Online** สลับแท็บได้ พร้อม**ทดลองครั้งแรก ฿390**
-- **เมนูติดด้านบน** บนมือถือกางลงในแถบเดิม
-- **การ์ดเฟดขึ้น** ตอนเลื่อนหน้า (เคารพการตั้งค่าลดการเคลื่อนไหว)
-- **SEO + รูปแชร์ลิงก์** Open Graph, ไอคอน, `robots.txt`, `sitemap.xml`
-- **Static ทั้งเว็บ** โหลดเร็ว รองรับจอ 320px ขึ้นไป
-
 ## Tech stack
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
