@@ -2,6 +2,7 @@ import { Care } from "@/components/site/care";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
+import { Packages } from "@/components/site/packages";
 import { PainPoints } from "@/components/site/pain-points";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <PainPoints />
         <Care />
+        <Packages />
       </main>
       <Footer />
     </div>
