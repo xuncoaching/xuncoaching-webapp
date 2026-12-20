@@ -46,7 +46,7 @@ npm run build    # เช็คก่อน commit
 
 แบ่งงานเป็น**ใบงาน**ใน [`briefs/`](briefs) ดูแผนและสถานะรวมได้ที่ [`PLAN.md`](PLAN.md)
 
-- **เจ้าของ** ตัดสินใจ และ commit / push เอง
+- **เจ้าของ** ออกแบบ ตัดสินใจ และ commit / push เอง
 - **Claude** ออกใบงานและตรวจงานเทียบดีไซน์ใน [`design/`](design)
 - **Gemini CLI** เขียนโค้ดตามใบงาน ([`GEMINI.md`](GEMINI.md))
 
