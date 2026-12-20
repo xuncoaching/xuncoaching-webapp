@@ -7,6 +7,10 @@ export const SITE_URL =
 
 export const SITE_NAME = "XunCoaching";
 
+/** LINE OA ของโค้ช (@491dbwzh) ใช้กับปุ่มทัก LINE ทุกปุ่ม */
+export const LINE_URL = "https://lin.ee/zSysrwu";
+export const LINE_ID = "@491dbwzh";
+
 export const SITE_TITLE = "XunCoaching เทรนส่วนตัว 1:1 กับโค้ชซัน";
 
 export const SITE_DESCRIPTION =

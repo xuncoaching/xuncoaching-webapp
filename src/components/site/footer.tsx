@@ -1,4 +1,5 @@
 import { CtaLink } from "@/components/site/cta-link";
+import { LINE_ID, LINE_URL } from "@/lib/site";
 
 const CONTACT_ITEMS = [
   { label: "โทร", value: "[เบอร์โทร]" },
@@ -27,14 +28,14 @@ export function Footer() {
           </div>
 
           <CtaLink
-            href="https://line.me/"
+            href={LINE_URL}
             target="_blank"
             rel="noopener noreferrer"
             variant="red"
             surface="light"
             className="max-[640px]:w-full max-[370px]:gap-2 max-[370px]:pl-4 max-[370px]:text-[15px] max-[370px]:whitespace-normal"
           >
-            เพิ่มเพื่อน LINE [@ไลน์ไอดี]
+            เพิ่มเพื่อน LINE {LINE_ID}
           </CtaLink>
         </div>
 

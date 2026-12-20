@@ -1,10 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
-import { CtaLink } from "@/components/site/cta-link";
 import { FadeInItem } from "@/components/site/fade-in";
 import { PhraseText } from "@/components/site/phrase-text";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -22,10 +21,10 @@ interface PackageItem {
   trial?: boolean;
   /** ป้าย "แนะนำ" */
   pick?: boolean;
-  /** มีคำโปรย = แถวกดเปิดดูรายละเอียดได้ (ใช้กับ Online) */
+  /** คำโปรยใต้ชื่อ (ใช้กับ Online) ใส่ "|" คั่นจุดที่ให้ตัดบรรทัดได้ */
   tagline?: string;
-  /** บรรทัดรองใต้คำโปรยในส่วนที่เปิด (ไม่บังคับ) */
-  detail?: string;
+  /** ราคาเฉลี่ยแบบสั้น ใช้แทน per บนมือถือ */
+  perShort?: string;
 }
 
 interface ModeData {
@@ -53,11 +52,11 @@ const MODES: Record<Mode, ModeData> = {
     label: "Online",
     summary: ["โปรแกรมเฉพาะคุณ", "ตรวจฟอร์มผ่านวิดีโอ"],
     packages: [
-      { name: "1 เดือน", per: "เดือนละ ฿1,490", price: "฿1,490", tagline: "เริ่มต้นดูแลตัวเอง", detail: "ลองเดือนแรก ดูว่าเข้ากับคุณไหม" },
-      { name: "3 เดือน", note: "ประหยัด ฿480", per: "เฉลี่ยเดือนละ ฿1,330", price: "฿3,990", tagline: "สร้างวินัยและพื้นฐาน" },
-      { name: "6 เดือน", note: "ประหยัด ฿1,350", per: "เฉลี่ยเดือนละ ฿1,265", price: "฿7,590", pick: true, tagline: "เห็นรูปร่างเปลี่ยนชัด" },
-      { name: "9 เดือน", note: "ประหยัด ฿2,520", per: "เฉลี่ยเดือนละ ฿1,210", price: "฿10,890", tagline: "ยกระดับรูปร่างให้ไปอีกขั้น" },
-      { name: "12 เดือน", note: "ประหยัด ฿3,980", per: "เฉลี่ยเดือนละ ฿1,158", price: "฿13,900", best: true, tagline: "เวอร์ชันที่ดีที่สุดของคุณ" },
+      { name: "1 เดือน", per: "เดือนละ ฿1,490", perShort: "฿1,490/เดือน", price: "฿1,490", tagline: "เริ่มต้น|ดูแลตัวเอง" },
+      { name: "3 เดือน", note: "ประหยัด ฿480", per: "เฉลี่ยเดือนละ ฿1,330", perShort: "฿1,330/เดือน", price: "฿3,990", tagline: "สร้างวินัย|และพื้นฐาน" },
+      { name: "6 เดือน", note: "ประหยัด ฿1,350", per: "เฉลี่ยเดือนละ ฿1,265", perShort: "฿1,265/เดือน", price: "฿7,590", pick: true, tagline: "เห็นรูปร่าง|เปลี่ยนชัด" },
+      { name: "9 เดือน", note: "ประหยัด ฿2,520", per: "เฉลี่ยเดือนละ ฿1,210", perShort: "฿1,210/เดือน", price: "฿10,890", tagline: "ยกระดับรูปร่าง|ให้ไปอีกขั้น" },
+      { name: "12 เดือน", note: "ประหยัด ฿3,980", per: "เฉลี่ยเดือนละ ฿1,158", perShort: "฿1,158/เดือน", price: "฿13,900", best: true, tagline: "เวอร์ชันที่ดีที่สุด|ของคุณ" },
     ],
     includes: [
       "โปรแกรมเฉพาะบุคคล",
@@ -76,7 +75,7 @@ const ROW_PAD =
   "py-6 pr-6 pl-[30px] max-[640px]:px-5 max-[640px]:py-[18px] max-[370px]:p-4";
 
 /** ชื่อ ป้าย ราคาต่อครั้ง/ต่อเดือน และราคารวม (ส่วนที่เห็นตลอด) */
-function RowMain({ item, compact = false }: { item: PackageItem; compact?: boolean }) {
+function RowMain({ item }: { item: PackageItem }) {
   const sub = item.best ? "text-primary-foreground" : "text-muted-foreground";
   return (
     <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-8 gap-y-2 max-[860px]:grid max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:gap-x-3.5 max-[860px]:gap-y-0 max-[370px]:gap-x-2">
@@ -106,6 +105,20 @@ function RowMain({ item, compact = false }: { item: PackageItem; compact?: boole
             </span>
           ) : null}
         </span>
+        {item.tagline ? (
+          <span
+            className={cn(
+              "block text-[18px] leading-[1.5] font-semibold max-[640px]:text-[16px] max-[370px]:text-[14px]",
+              item.best ? "text-primary-foreground" : "text-foreground-soft"
+            )}
+          >
+            {item.tagline.split("|").map((part) => (
+              <span key={part} className="inline-block">
+                {part}
+              </span>
+            ))}
+          </span>
+        ) : null}
         {item.note ? (
           <span className={cn("block whitespace-nowrap", sub)}>{item.note}</span>
         ) : null}
@@ -113,149 +126,56 @@ function RowMain({ item, compact = false }: { item: PackageItem; compact?: boole
       <span
         className={cn(
           "flex-[1_0_170px] max-[860px]:col-start-2 max-[860px]:row-start-2 max-[860px]:self-start max-[860px]:text-right max-[640px]:text-[16px] max-[370px]:text-[14px]",
-          sub,
-          // มือถือ: แถวกดเปิดย้ายบรรทัดนี้ไปไว้ในส่วนที่เปิด ให้ชื่อมีที่พอ
-          compact && "max-[640px]:hidden"
+          sub
         )}
       >
-        {item.per}
+        {item.perShort ? (
+          <>
+            <span className="max-[640px]:hidden">{item.per}</span>
+            <span className="hidden max-[640px]:inline">{item.perShort}</span>
+          </>
+        ) : (
+          item.per
+        )}
       </span>
-      <span className={cn("flex-[1_0_150px] font-heading text-[36px] leading-[1.3] font-bold max-[860px]:col-start-2 max-[860px]:row-start-1 max-[860px]:self-end max-[860px]:text-right max-[640px]:text-[29px] max-[370px]:text-[25px]", item.trial && "text-deal", compact && "max-[640px]:row-span-2 max-[640px]:self-center max-[370px]:text-[22px]")}>
+      <span className={cn("flex-[1_0_150px] font-heading text-[36px] leading-[1.3] font-bold max-[860px]:col-start-2 max-[860px]:row-start-1 max-[860px]:self-end max-[860px]:text-right max-[640px]:text-[29px] max-[370px]:text-[25px]", item.trial && "text-deal")}>
         {item.price}
       </span>
     </span>
   );
 }
 
-function PackageRow({
-  item,
-  index,
-  open,
-  onToggle,
-}: {
-  item: PackageItem;
-  index: number;
-  open: boolean;
-  onToggle: () => void;
-}) {
-  const panelId = React.useId();
-
-  // แถวทั่วไป: ทั้งแถวเป็นลิงก์ไปส่วนติดต่อ
-  if (!item.tagline) {
-    return (
-      <FadeInItem index={index}>
-        <a
-          href="#contact"
-          className={cn(
-            "flex items-center gap-6 rounded-[18px] text-foreground no-underline hover:no-underline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-foreground",
-            ROW_PAD,
-            item.best ? "bg-primary" : "bg-card"
-          )}
-        >
-          <RowMain item={item} />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "flex size-12 flex-none items-center justify-center rounded-full max-[640px]:hidden",
-              item.best
-                ? "bg-secondary text-primary"
-                : "bg-primary text-primary-foreground"
-            )}
-          >
-            <ArrowRight className="size-3.5" strokeWidth={2.25} />
-          </span>
-        </a>
-      </FadeInItem>
-    );
-  }
-
-  // แถวมีคำโปรย: กดแถวเพื่อเปิดดูรายละเอียดและปุ่มทักถาม
+function PackageRow({ item, index }: { item: PackageItem; index: number }) {
+  // ทั้งแถวเป็นลิงก์ไปส่วนติดต่อ
   return (
     <FadeInItem index={index}>
-      <div
+      <a
+        href="#contact"
         className={cn(
-          "overflow-hidden rounded-[18px] text-foreground",
+          "flex items-center gap-6 rounded-[18px] text-foreground no-underline hover:no-underline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-foreground",
+          ROW_PAD,
           item.best ? "bg-primary" : "bg-card"
         )}
       >
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={onToggle}
+        <RowMain item={item} />
+        <span
+          aria-hidden="true"
           className={cn(
-            "flex w-full cursor-pointer items-center gap-6 rounded-[18px] text-left transition-colors focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-foreground",
-            ROW_PAD,
-            !item.best && !open && "hover:bg-white/[0.04]",
-            "max-[640px]:gap-3",
-            // ตอนเปิด ลดช่องว่างใต้หัวแถว ให้ส่วนที่เปิดชิดขึ้น
-            open && "pb-4 max-[640px]:pb-3 max-[370px]:pb-3"
+            "flex size-12 flex-none items-center justify-center rounded-full max-[640px]:hidden",
+            item.best
+              ? "bg-secondary text-primary"
+              : "bg-primary text-primary-foreground"
           )}
         >
-          <RowMain item={item} compact />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "flex size-12 flex-none items-center justify-center rounded-full transition-transform duration-300 motion-reduce:transition-none max-[640px]:size-9",
-              item.best ? "bg-white/20" : "bg-accent",
-              open && "rotate-180"
-            )}
-          >
-            <ChevronDown className="size-5" strokeWidth={2.25} />
-          </span>
-        </button>
-
-        <div
-          id={panelId}
-          className={cn(
-            "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
-            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-          )}
-        >
-          <div className="overflow-hidden" inert={!open}>
-            <div className="mx-[30px] flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-4 pb-6 max-[640px]:mx-5 max-[640px]:pt-3 max-[640px]:pb-[18px] max-[370px]:mx-4 max-[370px]:pb-4">
-              <div className="min-w-0">
-                <p className="text-[20px] leading-[1.5] font-semibold max-[370px]:text-[18px]">
-                  {item.tagline}
-                </p>
-                <p
-                  className={cn(
-                    "hidden max-[640px]:block",
-                    item.best ? "text-primary-foreground" : "text-muted-foreground"
-                  )}
-                >
-                  {item.per}
-                </p>
-                {item.detail ? (
-                  <p
-                    className={
-                      item.best ? "text-primary-foreground" : "text-muted-foreground"
-                    }
-                  >
-                    {item.detail}
-                  </p>
-                ) : null}
-              </div>
-              <CtaLink
-                href="#contact"
-                variant={item.best ? "black" : "red"}
-                surface="dark"
-                className="max-[640px]:w-full"
-              >
-                ทักถามแพ็กเกจนี้
-              </CtaLink>
-            </div>
-          </div>
-        </div>
-      </div>
+          <ArrowRight className="size-3.5" strokeWidth={2.25} />
+        </span>
+      </a>
     </FadeInItem>
   );
 }
 
 export function Packages() {
   const [mode, setMode] = React.useState<Mode>("onsite");
-  // แถวที่เปิดอยู่ (เปิดได้ทีละแถว)
-  const [openRow, setOpenRow] = React.useState<string | null>(null);
 
   return (
     <section id="courses" className="container-page py-12 max-[640px]:py-8">
@@ -296,17 +216,7 @@ export function Packages() {
           <TabsContent key={key} value={key} className="text-[17px]">
             <ul className="grid gap-2.5">
               {MODES[key].packages.map((item, index) => (
-                <PackageRow
-                  key={item.name}
-                  item={item}
-                  index={index}
-                  open={openRow === `${key}-${item.name}`}
-                  onToggle={() =>
-                    setOpenRow((current) =>
-                      current === `${key}-${item.name}` ? null : `${key}-${item.name}`
-                    )
-                  }
-                />
+                <PackageRow key={item.name} item={item} index={index} />
               ))}
             </ul>
             <div className="mt-2.5 rounded-[18px] bg-card px-[30px] py-5">

@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 
 import { CtaLink } from "@/components/site/cta-link";
 import { ScrollProgress } from "@/components/site/scroll-progress";
+import { LINE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -88,7 +89,9 @@ export function Header() {
 
           <div className="flex shrink-0 items-center gap-2 max-[640px]:gap-1.5">
             <CtaLink
-              href="#contact"
+              href={LINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               variant="red"
               surface="light"
               arrowClassName="max-[640px]:hidden"

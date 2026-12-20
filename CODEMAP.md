@@ -31,7 +31,7 @@ page.tsx
 | ราคา / ชื่อแพ็กเกจ / ประหยัดเท่าไหร่ | `src/components/site/packages.tsx` | ก้อน `MODES` บนสุดของไฟล์ (`onsite` / `online`) |
 | เพิ่มหรือลบแพ็กเกจ | `packages.tsx` | เพิ่ม/ลบ 1 บรรทัดใน `packages: [...]` |
 | ป้าย "คุ้มที่สุด" / "แนะนำ" / ป้ายเขียวทดลอง | `packages.tsx` | ใส่ `best: true` / `pick: true` / `trial: true` ในแถวนั้น |
-| คำโปรยแพ็กเกจ Online (ที่กดเปิด) | `packages.tsx` | `tagline` และ `detail` ในแถวนั้น (มี `tagline` = แถวกดเปิดได้) |
+| คำโปรยแพ็กเกจ Online | `packages.tsx` | `tagline` ในแถวนั้น (ใส่ `\|` คั่นจุดตัดบรรทัด) และ `perShort` ราคาเฉลี่ยแบบสั้นบนมือถือ |
 | รายการ "ทุกแพ็กเกจได้" | `packages.tsx` | `includes: [...]` |
 | หัวข้อใหญ่หน้าแรก / ปุ่มหน้าแรก | `src/components/site/hero.tsx` | ใน `<h1>` และ `<CtaLink>` |
 | รูปโค้ชหน้าแรก | `public/images/coach-hero.jpg` | วางไฟล์ใหม่ชื่อเดิมทับ |
@@ -39,7 +39,9 @@ page.tsx
 | ระบบดูแล 4 เรื่อง | `src/components/site/care.tsx` | ก้อน `CARE_ITEMS` |
 | ภาพหน้าจอจำลองในระบบดูแล | `src/components/site/care-mocks.tsx` | `SetsMock` `LogMock` `ChatMock` `ProgressMock` |
 | เรื่องเล่าโค้ช / ใบรับรอง | `src/components/site/story.tsx` | ก้อน `CHAPTERS` และ `FACTS` |
-| เบอร์ / LINE / พื้นที่ / เวลา | `src/components/site/footer.tsx` | ก้อน `CONTACT_ITEMS` และลิงก์ปุ่ม LINE |
+| รูปก่อน / หลังในเรื่องเล่า | `public/images/story-day1.jpg`, `story-now.jpg` | ก้อน `PHOTOS` ใน `story.tsx` (`position` = จุดที่ให้รูปโฟกัส) |
+| ลิงก์ LINE OA | `src/lib/site.ts` | `LINE_URL`, `LINE_ID` (ใช้ทั้งปุ่มทัก LINE บนเมนูและปุ่มเพิ่มเพื่อนท้ายเว็บ) |
+| เบอร์ / พื้นที่ / เวลา | `src/components/site/footer.tsx` | ก้อน `CONTACT_ITEMS` |
 | เมนูด้านบน | `src/components/site/header.tsx` | ก้อน `NAV_ITEMS` (ลิงก์ไป `id` ของแต่ละส่วน) |
 | สีหลัก / สีพื้น / สีเขียวราคาพิเศษ | `src/app/globals.css` | ส่วน `:root` (เช่น `--primary`, `--deal`) |
 | ฟอนต์ | `src/app/layout.tsx` | `Kanit` (หัวข้อ), `IBM_Plex_Sans_Thai` (เนื้อหา) |
@@ -71,7 +73,7 @@ page.tsx
 | `care.tsx` | ระบบดูแล 4 เรื่อง | ดึงภาพจำลองจาก `care-mocks.tsx` |
 | `care-mocks.tsx` | หน้าจอแอปจำลอง 4 แบบ (ตารางเซ็ต, บันทึก, แชท, กราฟ) | วาดด้วย HTML ไม่ใช่รูป |
 | `packages.tsx` | แพ็กเกจ + แท็บ Onsite/Online | ไฟล์ใหญ่สุด ดูหัวข้อถัดไป |
-| `story.tsx` | เรื่องเล่า 3 บท, คำพูดเด่น, ข้อมูลโค้ช | ช่องรูปยังเป็นกล่องเทา รอรูปจริง |
+| `story.tsx` | รูปคู่ก่อน/หลัง + เรื่องเล่า 3 บทแบบไทม์ไลน์แนวตั้ง, คำพูดเด่น, ข้อมูลโค้ช | ใช้ `next/image` |
 | `footer.tsx` | ส่วนติดต่อ `id="contact"` + เครดิต | ข้อมูลจริงยังเป็น `[ ]` |
 | `cta-link.tsx` | ปุ่มลิงก์มน (แดง / ขอบ / ดำ) พร้อมวงลูกศร | ใช้ทุกปุ่มบนเว็บ |
 | `section-heading.tsx` | หัวข้อของแต่ละส่วน + คำอธิบายข้างหัวข้อ | |
@@ -115,11 +117,9 @@ page.tsx
 ```
 MODES                ข้อมูลทั้งหมด: onsite / online → packages, includes, summary
 RowMain              ส่วนที่เห็นตลอดของ 1 แถว: ชื่อ ป้าย บรรทัดรอง ราคาเฉลี่ย ราคา
-PackageRow           ตัดสินว่าแถวนี้เป็นแบบไหน
-  ├─ ไม่มี tagline → ทั้งแถวเป็นลิงก์ไป #contact (Onsite)
-  └─ มี tagline   → ปุ่มกดเปิด + ส่วนที่ขยาย (คำโปรย + ปุ่มทักถาม) (Online)
+PackageRow           1 แถว = ลิงก์ทั้งแถวไป #contact + วงลูกศร (ซ่อนบนมือถือ)
 Packages             หัวข้อ + แท็บ + วนสร้างแถว + กล่อง "ทุกแพ็กเกจได้"
-                     จำว่าแท็บไหนเปิด (mode) และแถวไหนเปิด (openRow) เปิดได้ทีละแถว
+                     จำว่าแท็บไหนเปิด (mode)
 ```
 
 ฟิลด์ของ 1 แถวแพ็กเกจ:
@@ -131,7 +131,8 @@ Packages             หัวข้อ + แท็บ + วนสร้าง�
 | `per` | ราคาต่อครั้ง/เฉลี่ยต่อเดือน |
 | `price` | ราคารวม |
 | `best` / `pick` / `trial` | ป้าย คุ้มที่สุด (แถวแดง) / แนะนำ / ครั้งแรกเท่านั้น (เขียว) |
-| `tagline` / `detail` | คำโปรยและบรรทัดรองในส่วนที่กดเปิด |
+| `tagline` | คำโปรยใต้ชื่อ ใส่ `\|` คั่นจุดที่ให้ตัดบรรทัดได้ |
+| `perShort` | ราคาเฉลี่ยแบบสั้น แสดงแทน `per` บนมือถือ |
 
 ---
 
