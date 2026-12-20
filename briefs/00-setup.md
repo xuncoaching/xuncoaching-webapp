@@ -70,4 +70,23 @@
 
 ---
 ## ผลตรวจ (Claude เขียน)
-ยังไม่ตรวจ
+ตรวจ 20 ธ.ค. 2569 · commit 1af9c1b · **ผ่าน**
+
+ผ่านเกณฑ์
+- build ผ่าน (build บนเครื่องเจ้าของ 13:35 สำเร็จ) และ `npm run lint` ผ่าน ไม่มี error (ตรวจซ้ำในเครื่องแยก)
+- `<html lang="th">`, title `XunCoaching`, description ตรงตามใบงาน
+- ฟอนต์ Kanit 700 (หัวข้อ) และ IBM Plex Sans Thai 400/600 (เนื้อความ) โหลดผ่าน `next/font/google` ครบ
+- สีธีมตรงทุกค่า, ปุ่มมุมโค้งเต็ม, ปุ่มแรกแดง ปุ่มที่สองขาว
+- มี button, sheet, tabs, toggle-group (+ toggle), card, badge
+- `.gitignore` มี `node_modules`, `.next`, `.env*` · ลบ svg ตัวอย่างใน `public/` แล้ว · `PLAN.md`, `GEMINI.md`, `briefs/` อยู่ครบ
+
+ของที่ติดมาและยอมรับได้ (ค่าเริ่มต้นของเครื่องมือ ไม่ใช่การเพิ่มเอง)
+- แพ็กเกจ `cn`: shadcn เวอร์ชันใหม่ใช้แทน clsx + tailwind-merge (`lib/utils.ts` บรรทัดเดียว)
+- `@base-ui/react`: ฐานของคอมโพเนนต์ shadcn สไตล์ base-nova
+- `cacheComponents`, `partialPrefetching`, `turbopack.rules` ใน `next.config.ts`: ค่าเริ่มต้นของ create-next-app 16.4 ขึ้นไป
+- `AGENTS.md`, `README.md`: ไฟล์ที่ create-next-app / next dev สร้าง
+
+ข้อแนะนำ (ไม่บล็อก ให้แก้ในใบงาน 01)
+1. ใน `globals.css` มี `--font-sans: var(--font-sans)` และ `--font-heading: var(--font-heading)` ที่อ้างถึงตัวเอง ตอนนี้ใช้ได้เพราะคลาสของ next/font อยู่บน `<html>` แต่เปราะ ควรเปลี่ยนชื่อตัวแปรของ next/font เป็น `--font-ibm-plex-thai` และ `--font-kanit` แล้วให้ `--font-sans` / `--font-heading` ชี้ไปที่ตัวนั้น
+2. ปุ่มขนาด default สูง 32px เล็กกว่าที่กดง่ายบนมือถือ (44px) และเล็กกว่าดีไซน์ ใบงาน 01 จะกำหนดขนาดปุ่มตามดีไซน์
+3. `src/app/favicon.ico` ยังเป็นไอคอน Next.js เปลี่ยนในใบงาน 08

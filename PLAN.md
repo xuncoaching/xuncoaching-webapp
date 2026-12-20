@@ -28,7 +28,7 @@
 - Tailwind CSS + shadcn/ui (ธีมดำแดงของ XunCoaching ไม่ใช่หน้าตา shadcn ปกติ)
 - ฟอนต์: Kanit 700 (หัวข้อ), IBM Plex Sans Thai 400/600 (เนื้อความ) ผ่าน `next/font/google`
 - โฮสต์: Cloudflare Workers ผ่าน `@opennextjs/cloudflare` (ทำในใบงานแยก เมื่อโค้ชสมัคร Cloudflare แล้ว)
-- Git: เริ่มในเครื่องก่อน ย้ายขึ้น GitHub Organization ของโค้ชทีหลัง
+- Git: repo https://github.com/xuncoaching/xuncoaching-webapp (Private) · push หลังผ่านการตรวจ
 - หมายเหตุ: OpenNext ยังไม่รับรอง Windows เต็มที่ ขั้น build/deploy จะทำผ่าน GitHub Actions หรือ WSL (ตัดสินในใบงาน deploy)
 
 ## แหล่งอ้างอิงดีไซน์
@@ -40,7 +40,7 @@
 
 | # | ชื่อ | สถานะ |
 |---|---|---|
-| 00 | ตั้งโปรเจกต์ Next.js + Tailwind + shadcn + ธีม | อนุมัติ รอ Gemini |
+| 00 | ตั้งโปรเจกต์ Next.js + Tailwind + shadcn + ธีม | ผ่าน (20 ธ.ค.) |
 | 01 | โครงหน้า: เมนูบน (คอม + เมนูมือถือ) และท้ายเว็บ | - |
 | 02 | Hero: หัวข้อ คำอธิบาย ปุ่ม รูปโค้ช แถบแดง | - |
 | 03 | กำลังเจอแบบนี้อยู่ไหม (5 ข้อ) | - |
