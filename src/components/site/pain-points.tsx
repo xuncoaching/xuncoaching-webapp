@@ -1,6 +1,6 @@
-import * as React from "react";
 import { ArrowRight } from "lucide-react";
 
+import { PhraseText } from "@/components/site/phrase-text";
 import { SectionHeading } from "@/components/site/section-heading";
 
 interface PainPointItem {
@@ -30,19 +30,6 @@ const PAIN_POINTS: readonly PainPointItem[] = [
     gain: ["สอนจนทำเองเป็น", "ไม่ต้องมีโค้ชคอยบอกทุกครั้ง"],
   },
 ];
-
-function PhraseText({ phrases }: { phrases: readonly string[] }) {
-  return (
-    <>
-      {phrases.map((phrase, index) => (
-        <React.Fragment key={`${phrase}-${index}`}>
-          {index > 0 ? " " : null}
-          <span className="inline-block whitespace-nowrap">{phrase}</span>
-        </React.Fragment>
-      ))}
-    </>
-  );
-}
 
 export function PainPoints() {
   return (

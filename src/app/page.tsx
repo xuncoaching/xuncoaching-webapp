@@ -1,3 +1,4 @@
+import { Care } from "@/components/site/care";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
@@ -10,6 +11,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <PainPoints />
+        <Care />
       </main>
       <Footer />
     </div>

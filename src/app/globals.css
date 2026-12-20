@@ -32,6 +32,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-muted-mock: var(--muted-mock);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -65,6 +66,7 @@
   --secondary-foreground: #0D0D0D;
   --muted: #1C1C1C;
   --muted-foreground: #CFCFCF;
+  --muted-mock: #B5B5B5;
   --accent: #2A2A2A;
   --accent-foreground: #FFFFFF;
   --destructive: oklch(0.704 0.191 22.216);
