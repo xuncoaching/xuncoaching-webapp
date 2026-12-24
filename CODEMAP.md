@@ -1,6 +1,6 @@
 # CODEMAP: แผนที่โค้ดเว็บ XunCoaching
 
-อัปเดต 20 ธ.ค. 2569 · ใช้คู่กับ `PLAN.md` (แผนและการตัดสินใจ) และ `README.md` (วิธีรัน)
+อัปเดต 21 ธ.ค. 2569 · ใช้คู่กับ `PLAN.md` (แผนและการตัดสินใจ) และ `README.md` (วิธีรัน)
 
 > กติกา: ทุกครั้งที่เพิ่มหรือย้ายไฟล์ ให้แก้ไฟล์นี้ในงานเดียวกัน 1 บรรทัดก็พอ
 
@@ -41,7 +41,7 @@ page.tsx
 | เรื่องเล่าโค้ช / ใบรับรอง | `src/components/site/story.tsx` | ก้อน `CHAPTERS` และ `FACTS` (ข้อที่ค่ายังเป็น `[ ]` จะถูกซ่อน) |
 | รูปก่อน / หลังในเรื่องเล่า | `public/images/story-day1.jpg`, `story-now.jpg` | ก้อน `PHOTOS` ใน `story.tsx` (`position` = จุดที่ให้รูปโฟกัส) |
 | ลิงก์ LINE OA | `src/lib/site.ts` | `LINE_URL`, `LINE_ID` (ใช้ทั้งปุ่มทัก LINE บนเมนูและปุ่มเพิ่มเพื่อนท้ายเว็บ) |
-| เบอร์ / พื้นที่ / เวลา | `src/components/site/footer.tsx` | ก้อน `CONTACT_ITEMS` |
+| เบอร์ / พื้นที่ / เวลา / IG / TikTok | `src/components/site/footer.tsx` | ก้อน `CONTACT_ITEMS` (`value` = ข้อความ ใส่ `\|` คั่นวลี, `links` = ลิงก์ เช่น `tel:` หรือโซเชียลที่ใส่ `external: true`) |
 | เมนูด้านบน | `src/components/site/header.tsx` | ก้อน `NAV_ITEMS` (ลิงก์ไป `id` ของแต่ละส่วน) |
 | สีหลัก / สีพื้น / สีเขียวราคาพิเศษ | `src/app/globals.css` | ส่วน `:root` (เช่น `--primary`, `--deal`) |
 | ฟอนต์ | `src/app/layout.tsx` | `Kanit` (หัวข้อ), `IBM_Plex_Sans_Thai` (เนื้อหา) |
@@ -74,7 +74,7 @@ page.tsx
 | `care-mocks.tsx` | หน้าจอแอปจำลอง 4 แบบ (ตารางเซ็ต, บันทึก, แชท, กราฟ) | วาดด้วย HTML ไม่ใช่รูป |
 | `packages.tsx` | แพ็กเกจ + แท็บ Onsite/Online | ไฟล์ใหญ่สุด ดูหัวข้อถัดไป |
 | `story.tsx` | รูปคู่ก่อน/หลัง + เรื่องเล่า 3 บทแบบไทม์ไลน์แนวตั้ง, คำพูดเด่น, ข้อมูลโค้ช | ใช้ `next/image` |
-| `footer.tsx` | ส่วนติดต่อ `id="contact"` + เครดิต | ข้อมูลจริงยังเป็น `[ ]` |
+| `footer.tsx` | ส่วนติดต่อ `id="contact"` (เบอร์ พื้นที่ เวลา โซเชียล) + เครดิต | |
 | `cta-link.tsx` | ปุ่มลิงก์มน (แดง / ขอบ / ดำ) พร้อมวงลูกศร | ใช้ทุกปุ่มบนเว็บ |
 | `section-heading.tsx` | หัวข้อของแต่ละส่วน + คำอธิบายข้างหัวข้อ | |
 | `phrase-text.tsx` | ตัวช่วยตัดบรรทัดภาษาไทยเป็นวลี | ดูหัวข้อ "ภาษาไทยตัดบรรทัด" |

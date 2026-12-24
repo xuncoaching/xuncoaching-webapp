@@ -1,12 +1,37 @@
 import { CtaLink } from "@/components/site/cta-link";
+import { PhraseText } from "@/components/site/phrase-text";
 import { LINE_ID, LINE_URL } from "@/lib/site";
 
-const CONTACT_ITEMS = [
-  { label: "โทร", value: "[เบอร์โทร]" },
-  { label: "พื้นที่ให้บริการ", value: "[พื้นที่ที่รับเทรน]" },
-  { label: "เวลา", value: "[วันและเวลาที่รับเทรน]" },
-  { label: "โซเชียล", value: "[Facebook และ Instagram]" },
-] as const;
+interface ContactLink {
+  text: string;
+  href: string;
+  /** ลิงก์ออกนอกเว็บ เปิดแท็บใหม่ */
+  external?: boolean;
+}
+
+interface ContactItem {
+  label: string;
+  /** ข้อความธรรมดา ใส่ "|" คั่นจุดที่ให้ตัดบรรทัดได้ */
+  value?: string;
+  /** ลิงก์ (เบอร์โทร โซเชียล) แสดงต่อกันในบรรทัดเดียว */
+  links?: readonly ContactLink[];
+}
+
+const CONTACT_ITEMS: readonly ContactItem[] = [
+  { label: "โทร", links: [{ text: "064-021-3037", href: "tel:0640213037" }] },
+  { label: "พื้นที่ให้บริการ", value: "ทั่วกรุงเทพฯ" },
+  { label: "เวลา", value: "นัดตามเวลา|ที่คุณสะดวก" },
+  {
+    label: "โซเชียล",
+    links: [
+      { text: "Instagram", href: "https://www.instagram.com/_xunshinx/", external: true },
+      { text: "TikTok", href: "https://www.tiktok.com/@xunshinx7", external: true },
+    ],
+  },
+];
+
+const LINK_CLASS =
+  "rounded-sm font-semibold text-secondary-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-secondary-foreground";
 
 export function Footer() {
   return (
@@ -48,7 +73,25 @@ export function Footer() {
               <dt className="font-semibold text-secondary-foreground max-[640px]:w-[100px] max-[640px]:shrink-0">
                 {item.label}
               </dt>
-              <dd className="text-secondary-foreground">{item.value}</dd>
+              <dd className="flex flex-wrap gap-x-4 gap-y-1 text-secondary-foreground">
+                {item.value ? (
+                  <span>
+                    <PhraseText phrases={item.value.split("|")} />
+                  </span>
+                ) : null}
+                {item.links?.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={LINK_CLASS}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {link.text}
+                  </a>
+                ))}
+              </dd>
             </div>
           ))}
         </dl>
